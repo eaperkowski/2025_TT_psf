@@ -614,7 +614,6 @@ tri_jmax_soilAMFint_plot <-
         strip.text = element_text(face = "bold"),
         legend.title = element_text(face = "bold"),
         legend.position = "bottom")
-dev.off()
 
 ## AM fungal source (individual) plot
 jmax_AMF_ind_plot <- ggplot(data = jmax_soilFung_ind) +
@@ -972,10 +971,66 @@ outlierTest(tbio_tri)
 summary(tbio_tri)
 Anova(tbio_tri)
 
+# Plot prep (full)
+tbio_tri_results <- cld(emmeans(tbio_tri, 
+                               ~PlantGMTrt*ExpSoilSource*ExpFungSource, type = "response"), 
+                       Letters = LETTERS) %>%
+  mutate(.group = trimws(.group, "both"),
+         full_trt = str_c("Plant",PlantGMTrt, "_Soil", ExpSoilSource, "_Fung", ExpFungSource),
+         plot_trt = str_c("Plant",PlantGMTrt, "_Soil", ExpSoilSource),
+         facet_label = 
+           factor(PlantGMTrt,
+                  levels = c("NW", "W"),
+                  labels = c("Plant history: ambient", "Plant history: weeded"))) %>% 
+  data.frame()
+
+## Full plot
+png("../../drafts/figs/TT25_tri_tbio_full.png", height = 5, width = 8, 
+    units = "in", res = 600)
+ggplot(data = tbio_tri_results) +
+  geom_rect(aes(fill = ExpSoilSource),
+            xmin = -Inf,xmax = 1.5,
+            ymin = -Inf,ymax = Inf,
+            alpha = 0.05, fill = "#F1B700") +
+  geom_rect(aes(fill = ExpSoilSource),
+            xmin = 1.5, xmax = 3,
+            ymin = -Inf, ymax = Inf,
+            alpha = 0.05, fill = "#00B2BE") +
+  geom_errorbar(aes(x = ExpSoilSource,
+                    y = response,
+                    group = full_trt,
+                    ymin = lower.CL,
+                    ymax = upper.CL),
+                linewidth = 1, width = 0.5, 
+                position = position_dodge(width = 0.75)) +
+  geom_point(aes(x = ExpSoilSource,
+                 y = response,
+                 fill = ExpFungSource,
+                 group = full_trt),
+             size = 6, shape = 21, 
+             position = position_dodge(width = 0.75)) +
+  geom_text(aes(x = ExpFungSource, y = 30, group = full_trt, label = .group), 
+            size = 5, position = position_dodge(width = 0.75),
+            fontface = "bold") +
+  scale_y_continuous(limits = c(0, 30), breaks = seq(0, 30, 10)) +
+  scale_fill_manual(values = gm.colors, labels = c("ambient", "weeded")) +
+  scale_x_discrete(labels = c("ambient", "weeded")) +
+  facet_grid(~facet_label) +
+  labs(x = "Experimental Soil Source", 
+       y = "Total biomass (g)",
+       fill = "AM fungal source") +
+  theme_classic(base_size = 18) +
+  theme(axis.title = element_text(face = "bold"),
+        strip.background = element_blank(),
+        strip.text = element_text(face = "bold"),
+        legend.title = element_text(face = "bold"),
+        legend.position = "bottom")
+dev.off()
+
 ###############
 # Root:shoot
 ###############
-df_noSterile$root_shoot[c(25, 107, 109, 111, 113, 114, 115)] <- NA
+df_noSterile$root_shoot[c(25, 31, 81, 92, 107, 109, 111, 113, 114, 115, 116)] <- NA
 
 rootshoot_tri <- lm(log(root_shoot) ~ PlantGMTrt * ExpSoilSource * ExpFungSource, 
                data = df_noSterile)
@@ -991,6 +1046,62 @@ outlierTest(rootshoot_tri)
 # Model output
 summary(rootshoot_tri)
 Anova(rootshoot_tri)
+
+# Plot prep (full)
+rootshoot_tri_results <- cld(emmeans(rootshoot_tri, 
+                                ~PlantGMTrt*ExpSoilSource*ExpFungSource, type = "response"), 
+                        Letters = LETTERS) %>%
+  mutate(.group = trimws(.group, "both"),
+         full_trt = str_c("Plant",PlantGMTrt, "_Soil", ExpSoilSource, "_Fung", ExpFungSource),
+         plot_trt = str_c("Plant",PlantGMTrt, "_Soil", ExpSoilSource),
+         facet_label = 
+           factor(PlantGMTrt,
+                  levels = c("NW", "W"),
+                  labels = c("Plant history: ambient", "Plant history: weeded"))) %>% 
+  data.frame()
+
+## Full plot
+png("../../drafts/figs/TT25_tri_rootshoot_full.png", height = 5, width = 8, 
+    units = "in", res = 600)
+ggplot(data = rootshoot_tri_results) +
+  geom_rect(aes(fill = ExpSoilSource),
+            xmin = -Inf,xmax = 1.5,
+            ymin = -Inf,ymax = Inf,
+            alpha = 0.05, fill = "#F1B700") +
+  geom_rect(aes(fill = ExpSoilSource),
+            xmin = 1.5, xmax = 3,
+            ymin = -Inf, ymax = Inf,
+            alpha = 0.05, fill = "#00B2BE") +
+  geom_errorbar(aes(x = ExpSoilSource,
+                    y = response,
+                    group = full_trt,
+                    ymin = lower.CL,
+                    ymax = upper.CL),
+                linewidth = 1, width = 0.5, 
+                position = position_dodge(width = 0.75)) +
+  geom_point(aes(x = ExpSoilSource,
+                 y = response,
+                 fill = ExpFungSource,
+                 group = full_trt),
+             size = 6, shape = 21, 
+             position = position_dodge(width = 0.75)) +
+  geom_text(aes(x = ExpFungSource, y = 8, group = full_trt, label = .group), 
+            size = 5, position = position_dodge(width = 0.75),
+            fontface = "bold") +
+  scale_y_continuous(limits = c(2, 8), breaks = seq(2, 8, 2)) +
+  scale_fill_manual(values = gm.colors, labels = c("ambient", "weeded")) +
+  scale_x_discrete(labels = c("ambient", "weeded")) +
+  facet_grid(~facet_label) +
+  labs(x = "Experimental Soil Source", 
+       y = "Root:shoot (unitless)",
+       fill = "AM fungal source") +
+  theme_classic(base_size = 18) +
+  theme(axis.title = element_text(face = "bold"),
+        strip.background = element_blank(),
+        strip.text = element_text(face = "bold"),
+        legend.title = element_text(face = "bold"),
+        legend.position = "bottom")
+dev.off()
 
 ###############
 # Rhizome mass
