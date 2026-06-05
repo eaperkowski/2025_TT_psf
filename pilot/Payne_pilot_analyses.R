@@ -12,7 +12,7 @@ library(multcompView)
 
 # Read and clean dataset
 df <- read.csv("Payne_pilot_isotope_results.csv") %>%
-  select(id = Identifier.1, mass_sample = Amount, leaf_n_content = X.N, d15N = d15Nair, 
+  dplyr::select(id = Identifier.1, mass_sample = Amount, leaf_n_content = X.N, d15N = d15Nair, 
          leaf_c_content = X.C, d13C = d13Cvpdb) %>%
   filter(id != "UT729" & id != "LGlu4510" & id != "ureaJT") %>%
   slice(1:39) %>%
@@ -39,6 +39,22 @@ ggplot(data = df_onlyShade,
        y = expression(bold("Leaf "*delta*""^"15"*"N"))) +
   theme_classic(base_size = 22) +
   theme(axis.title = element_text(face = "bold"))
+
+
+ggplot(data = df_onlyShade, 
+       aes(x = n_treat, 
+           y = d15N)) +
+  geom_boxplot(fill = c("ivory", "darkgrey")) +
+  scale_x_discrete(labels = c("14N",
+                              "15N")) +
+  labs(x = "Fertilizer type",
+       y = expression(bold("Leaf "*delta*""^"15"*"N"))) +
+  theme_classic(base_size = 22) +
+  theme(axis.title = element_text(face = "bold"))
+
+
+
+
 
 ##########################################################################
 ## Run models

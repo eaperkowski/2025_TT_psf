@@ -9,20 +9,8 @@ library(car)
 library(emmeans)
 library(multcomp)
 library(MuMIn)
+
 library(ggpubr)
-
-# Read photosynthetic dataset
-## df_photo <- read.csv("../../data/2025_2026/TT25_tri_photo_traits.csv") %>%
-##   mutate(jmax_vcmax = Vcmax / Jmax)
-## head(df)
-
-# Read harvest dataset
-## df_harvest <- read.csv("../../data/2025_2026/TT25_tri_harvest.csv")
-
-# Merge photosynthetic and harvest dataset
-## df <- df_photo %>%
-##   full_join(df_harvest, by = "id") %>%
-##   write.csv("../../data/2025_2026/TT25_tri_compiled.csv", row.names = F)
 
 # Read compiled dataset
 df <- read.csv("../../data/2025_2026/TT25_tri_compiled.csv")

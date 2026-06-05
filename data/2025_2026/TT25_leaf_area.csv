@@ -98,8 +98,8 @@
 5852,11.73,14.64,13.83,40.2,117.5,imageJ_manual,
 5865,7.11,7.37,7.24,21.72,117.5,imageJ_manual,
 5877,16.9,17,12.16,46.06,117.5,imageJ_manual,
-5904,3.74,NA,2.96,NA,117.5,imageJ_manual,single leaf collected on 12/9/2025; looks like another leaf used during actual harvest
-5904,10.39,NA,NA,NA,117.5,imageJ_manual,
+5904a,3.74,NA,2.96,NA,117.5,imageJ_manual,single leaf collected on 12/9/2025; looks like another leaf used during actual harvest
+5904b,10.39,NA,NA,NA,117.5,imageJ_manual,
 6507,20.21,19.25,18.5,57.96,117.5,imageJ_manual,
 6558,14.74,13.53,13.86,42.13,117.5,imageJ_manual,
 6875,21.27,21.3,23.07,65.64,117.5,imageJ_manual,
@@ -110,8 +110,8 @@
 6894,12.48,12.14,11.9,36.52,117.5,imageJ_manual,
 7120,2.85,4.68,6.65,14.18,117.5,imageJ_manual,
 7147,16.49,15.25,17.74,49.48,117.5,imageJ_manual,
-7574,12.361,NA,NA,NA,117.5,imageJ_manual,single leaf collected on 12/9/2025; looks like another leaf used during actual harvest
-7574,10.03,NA,11.19,NA,117.5,imageJ_manual,sum of two leaves used for isotopes + P fractionation
+7574a,12.361,NA,NA,NA,117.5,imageJ_manual,single leaf collected on 12/9/2025; looks like another leaf used during actual harvest
+7574b,10.03,NA,11.19,NA,117.5,imageJ_manual,sum of two leaves used for isotopes + P fractionation
 9145,16.16,7.81,16.13,40.1,117.5,imageJ_manual,
 2996A1,14.43,9.04,18.23,41.7,117.5,imageJ_manual,
 2996A2,7.46,6.88,8.14,22.48,117.5,imageJ_manual,
